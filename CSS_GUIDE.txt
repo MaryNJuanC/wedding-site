@@ -1,0 +1,33 @@
+ULTIMATE HERO SYSTEM GUIDE
+==========================
+
+Edit hero-images.css to control every hero photo.
+
+Most common edits:
+
+1) Move photo up/down:
+   --hero-y: 20%;   shows more top/faces
+   --hero-y: 70%;   moves image lower
+
+2) Move photo left/right:
+   --hero-x: 35%;   move view left
+   --hero-x: 70%;   move view right
+
+3) Zoom photo:
+   --hero-zoom: 110%;   slight zoom
+   --hero-zoom: 130%;   cinematic zoom
+   --hero-zoom: 160%;   strong zoom
+
+4) Mobile only:
+   --hero-mobile-y: 22%;
+   --hero-mobile-zoom: 160%;
+
+5) Text readability / overlay:
+   --hero-focus: .65;  lighter, more photo visible
+   --hero-focus: .85;  darker, text easier to read
+
+Troubleshooting:
+- If nothing changes, hard refresh: Ctrl+F5 or Cmd+Shift+R.
+- Make sure the HTML has <link rel="stylesheet" href="hero-images.css">.
+- Make sure you are editing the unzipped folder you are actually opening.
+- Big test: set --hero-zoom: 220%; if nothing changes, you are editing the wrong copy.

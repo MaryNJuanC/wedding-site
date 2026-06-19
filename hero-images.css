@@ -1,0 +1,227 @@
+/*
+  ULTIMATE HERO SYSTEM
+  ====================
+  Edit this file only when you want to change hero images, crop, zoom, motion, or overlay.
+
+  QUICK CONTROLS
+  --------------
+  --hero-image: image file
+  --hero-x: horizontal position: 0% left, 50% center, 100% right
+  --hero-y: vertical position: 0% top, 50% center, 100% bottom
+  --hero-zoom: image zoom. 100% = no zoom, 120% = zoomed in, 150% = strong zoom
+  --hero-mobile-zoom: mobile zoom
+  --hero-mobile-x / --hero-mobile-y: mobile crop position
+  --hero-focus: brightness focus behind text. Lower = more photo, higher = more readable text
+  --hero-motion: slow background breathing zoom. 0 = off, 1 = on
+*/
+
+/* Shared cinematic behavior for every hero */
+.hero{
+  --hero-image:none;
+  --hero-x:50%;
+  --hero-y:38%;
+  --hero-zoom:118%;
+  --hero-mobile-x:50%;
+  --hero-mobile-y:32%;
+  --hero-mobile-zoom:150%;
+  --hero-parallax-y:0px;
+
+  /* CLEAN PHOTO HERO: no dark overlay, no gradient layer */
+  background-image: var(--hero-image) !important;
+  background-size: var(--hero-zoom) auto !important;
+  background-position: var(--hero-x) calc(var(--hero-y) + var(--hero-parallax-y)) !important;
+  background-repeat:no-repeat !important;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+/* No full-image overlay or glow on hero photos */
+.hero::before,
+.hero::after,
+.hero-shell::before,
+.hero-shell::after{
+  display:none !important;
+  content:none !important;
+  background:none !important;
+}
+
+.hero-content{position:relative;z-index:1;}
+
+/* Slow cinematic breathing zoom. Remove this block if you want no motion. */
+@media (prefers-reduced-motion:no-preference){
+  .hero{
+    animation:heroBreath 18s ease-in-out infinite alternate;
+  }
+  @keyframes heroBreath{
+    from{filter:saturate(1) contrast(1);}
+    to{filter:saturate(1.06) contrast(1.04);}
+  }
+}
+
+/* PER-PAGE HERO CONTROLS
+   Change these values whenever you want to move or zoom a page hero. */
+
+/* HOME */
+.hero-home{
+  --hero-image:url('photo_pavenko-89.jpg');
+  --hero-x:58%;
+  --hero-y:32%;
+  --hero-zoom:150%;
+  --hero-mobile-x:56%;
+  --hero-mobile-y:28%;
+  --hero-mobile-zoom:180%;
+  --hero-focus:.74;
+}
+
+/* INVITE */
+.hero-invite{
+  --hero-image:url('photo_pavenko-91.jpg');
+  --hero-x:50%;
+  --hero-y:22%;
+  --hero-zoom:118%;
+  --hero-mobile-x:30%;
+  --hero-mobile-y:18%;
+  --hero-mobile-zoom:120%;
+  --hero-focus:.76;
+}
+
+/* RSVP */
+.hero-rsvp{
+  --hero-image:url('photo_pavenko-73.jpg');
+  --hero-x:50%;
+  --hero-y:30%;
+  --hero-zoom:122%;
+  --hero-mobile-x:80%;
+  --hero-mobile-y:80%;
+  --hero-mobile-zoom:150%;
+  --hero-focus:.78;
+}
+
+/* GALLERY */
+.hero-gallery{
+  --hero-image:url('photo_pavenko-14.jpg');
+  --hero-x:50%;
+  --hero-y:30%;
+  --hero-zoom:124%;
+  --hero-mobile-x:50%;
+  --hero-mobile-y:78%;
+  --hero-mobile-zoom:142%;
+  --hero-focus:.78;
+}
+
+/* UPLOAD PHOTO / VIDEO */
+.hero-upload{
+  --hero-image:url('photo_pavenko-62.jpg');
+  --hero-x:50%;
+  --hero-y:28%;
+  --hero-zoom:122%;
+  --hero-mobile-x:50%;
+  --hero-mobile-y:64%;
+  --hero-mobile-zoom:160%;
+  --hero-focus:.78;
+}
+
+/* THANK YOU */
+.hero-thankyou{
+  --hero-image:url('photo_pavenko-77.jpg');
+  --hero-x:50%;
+  --hero-y:30%;
+  --hero-zoom:120%;
+  --hero-mobile-x:30%;
+  --hero-mobile-y:94%;
+  --hero-mobile-zoom:100%;
+  --hero-focus:.76;
+}
+
+/* Story photo on homepage */
+.photo-story{
+  background-image:url('photo_pavenko-10.jpg') !important;
+  background-position:50% 38% !important;
+  background-size:118% auto !important;
+}
+
+/* Shorter hero height for internal pages */
+.hero-short{
+  min-height:520px;
+}
+
+/* Mobile-specific controls */
+@media (max-width:560px){
+  .hero{
+    background-size: var(--hero-mobile-zoom) auto !important;
+    background-position: var(--hero-mobile-x) calc(var(--hero-mobile-y) + var(--hero-parallax-y)) !important;
+  }
+  .hero-short{min-height:560px;}
+  .photo-story{
+    background-position:50% 34% !important;
+    background-size:142% auto !important;
+  }
+}
+
+/* If a portrait photo gets too cropped on desktop, use this helper class in HTML:
+   <section class="hero hero-gallery hero-fit"> ... */
+.hero-fit{
+  background-size:cover, cover, cover, contain !important;
+  background-color:#081327;
+}
+
+/* FINAL: clean hero text — no boxes or full-image overlays */
+.hero::before,
+.hero-shell::before{
+  display:none !important;
+  content:none !important;
+  background:none !important;
+}
+
+.hero-content,
+.hero-copy,
+.hero-detail,
+.hero-date,
+.hero-subtitle,
+.hero-panel{
+  background:transparent !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+
+.hero-copy{
+  padding:0 !important;
+}
+
+.eyebrow{
+  background:transparent !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  box-shadow:none !important;
+}
+
+.hero-title,
+.hero-copy,
+.hero-detail,
+.hero-date,
+.hero-subtitle,
+.eyebrow,
+.hero-panel,
+.hero-panel *{
+  text-shadow:0 4px 22px rgba(0,0,0,.55) !important;
+}
+
+
+/* FINAL NO OVERLAY PACKAGE PATCH */
+.hero, .hero-shell{
+  background-blend-mode:normal !important;
+}
+.hero::before,.hero::after,.hero-shell::before,.hero-shell::after{
+  display:none !important;
+  content:none !important;
+  background:none !important;
+}
+.hero-content,.hero-copy,.hero-detail,.hero-date,.hero-subtitle,.hero-panel,.eyebrow{
+  background:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
